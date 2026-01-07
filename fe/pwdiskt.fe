@@ -1,0 +1,62 @@
+// pwdiskt.fe
+// test of slight perturbation of regular polygons
+
+TEMPERATURE 0
+
+string
+SPACE_DIMENSION 2
+area_method_name "edge_area"
+
+constraint 1
+formula: x^2 + y^2 = 1
+
+
+
+vertices
+1  cos((0.1*2*pi)/6) sin((0.1*2*pi)/6)  Constraint 1
+2  cos((1*2*pi)/6) sin((1*2*pi)/6)  Constraint 1
+3  cos((2*2*pi)/6) sin((2*2*pi)/6)  Constraint 1
+4  cos((3*2*pi)/6) sin((3*2*pi)/6)  Constraint 1
+5  cos((4*2*pi)/6) sin((4*2*pi)/6)  Constraint 1
+6  cos((5*2*pi)/6) sin((5*2*pi)/6)  Constraint 1
+
+7   1.1*cos((1*2*pi)/10) 1.1*sin((1*2*pi)/10) fixed
+8   1.1*cos((2*2*pi)/10) 1.1*sin((2*2*pi)/10) fixed
+9   1.1*cos((3*2*pi)/10) 1.1*sin((3*2*pi)/10) fixed
+10  1.1*cos((4*2*pi)/10) 1.1*sin((4*2*pi)/10) fixed
+11  1.1*cos((5*2*pi)/10) 1.1*sin((5*2*pi)/10) fixed
+12  1.1*cos((6*2*pi)/10) 1.1*sin((6*2*pi)/10) fixed
+13  1.1*cos((7*2*pi)/10) 1.1*sin((7*2*pi)/10) fixed
+14  1.1*cos((8*2*pi)/10) 1.1*sin((8*2*pi)/10) fixed
+15  1.1*cos((9*2*pi)/10) 1.1*sin((9*2*pi)/10) fixed
+16  1.1*cos((10*2*pi)/10) 1.1*sin((10*2*pi)/10) fixed 
+
+edges  /* given by endpoints and attribute */
+1   1 2
+2   2 3
+3   3 4
+4   4 5
+5   5 6
+6   6 1
+
+7   7 8
+8   8 9
+9   9 10
+10  10 11
+11  11 12
+12  12 13
+13  13 14
+14  14 15
+15  15 16
+16  16 7
+
+
+faces  /* given by oriented edge loop */
+
+
+bodies  /* one body, defined by its oriented faces */
+
+
+read
+
+gg := { g 10; t 0.001; g 10; t 0.001; r;}

@@ -1,0 +1,40 @@
+
+// ----------------------------------
+// 1. Define the 90° rotation
+// ----------------------------------
+transform_generators
+1  x := -y; y := x   // 90° counterclockwise rotation
+
+// Declare periodicity using the transform
+periodic
+transform 1
+
+// ----------------------------------
+// 2. Vertices of a unit square domain
+// ----------------------------------
+vertices
+1  1   0   0
+2  0   1   0
+3 -1   0   0
+4  0  -1   0
+
+// ----------------------------------
+// 3. Edges forming a quarter-circle boundary
+// (Each edge wraps via the 90° rotation to the next)
+// ----------------------------------
+edges
+1  1 2  wrap 1   // Edge from (1,0) to (0,1) rotates to next
+2  2 3  wrap 1
+3  3 4  wrap 1
+4  4 1  wrap 1
+
+// ----------------------------------
+// 4. Facet filling the region
+// ----------------------------------
+faces
+1  1 2 3 4
+
+// ----------------------------------
+// 5. General settings
+// ----------------------------------
+read

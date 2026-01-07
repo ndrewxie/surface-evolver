@@ -1,0 +1,42 @@
+parameter quarter_turn_period=1
+SYMMETRY_GROUP "quarter_turn"
+
+parameter vol = 0.2
+parameter len = 2*vol^(1/3)
+parameter leng = vol^(1/3)/2
+
+
+vertices
+1 0 0 0
+2 -1 -1 -1 
+3 1 1 -1
+4 0 0 1
+5 0 0.5 0
+
+edges
+1 1 2 
+2 1 3 
+3 1 3 wrap 1
+4 1 4 wrap 20
+
+faces
+
+bodies  /* one body, defined by its oriented faces */
+
+
+read
+
+show_bounding_box
+
+// a typical evolution
+gogo := { g 5; r; g 12; r; g22;
+          hessian_normal; hessian_seek; // scale very near 1, good.
+          hessian;   // converged (at least in normal direction)
+        }
+gog := {r; w 0.0005; r; w 0.0005; g100; r; w 0.0005; r; w 0.0005; g100;
+
+        }
+ggg := {gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog; gog;
+
+        }
+vv :={local inx; for( inx:=0; inx<100; inx++){V}};
