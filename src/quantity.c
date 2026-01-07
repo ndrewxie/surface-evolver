@@ -2077,8 +2077,9 @@ void m_fix_grads()
 
 void calc_quant_grads(
   int mode /* energy or constraint, or Q_COMPOUND for aiding hessian */
-)
-{ int i,k;
+) 
+{  
+  int i,k;
   struct element *e_ptr;
   struct gen_quant *q = NULL;
   volgrad *vgptr;  /* constraint gradients */

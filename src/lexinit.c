@@ -883,13 +883,17 @@ define_exit:
              if ( tok == QUOTATION_TOK )
              { struct sym_registry *reg;
                for ( reg = sym_register ; reg->name != NULL ; reg++ )
-               if ( stricmp(yytext,reg->name) == 0 )
-               { symmetry_name = reg->name;
+               if ( stricmp(yytext,reg->name) == 0 ) { 
+                 symmetry_name = reg->name;
                  sym_wrap = reg->wrapper;
                  sym_form_pullback = reg->pullback;
                  sym_inverse = reg->inverse;
                  sym_compose = reg->compose;
                  sym_flags = reg->flags;
+                 printf("============ FOUND SYMMETRY ============\n");
+                 printf("%s\n", yytext);
+                 printf("%p\n", sym_form_pullback);
+                 printf("============ FOUND SYMMETRY ============");
                  break;
                }
                if ( reg->name == NULL ) /* search failed */
@@ -907,6 +911,16 @@ define_exit:
 
 
         case TORUS_TOK:
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
+            printf("===== IN TORUS CASE =====");
              web.torus_flag = 1;
              web.symmetry_flag = 1;
              sym_wrap = torus_wrap;

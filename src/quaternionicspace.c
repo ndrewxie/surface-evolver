@@ -231,13 +231,10 @@ void quaternionic_space_wrap(
         }
         return;
     }
-
-    // 3. Transformation Path (Variables declared only when needed)
-    QUATERNION temp, temp1, result;
-    
+    QUATERNION temp, temp1, result;    
     WtQ(wrap, &temp);
     StQ(x, &temp1);
-    MQ(&temp, &temp1, &result); // Using 'result' to avoid in-place corruption
+    CQ(&temp, &temp1, &result);
     QtS(&result, y);
 }
 
@@ -455,60 +452,61 @@ void quaternionic_space_form_pullback(
   WRAPTYPE wrap  /* encoded symmetry group element */
 )
 {
-    printf("I am here!\n");
     fflush(stdout);
     if (!x || !xform || !yform) {
-    fprintf(stderr, "Error: NULL pointer passed to pullback.\n");
-    return;
-}
+        fprintf(stderr, "Error: NULL pointer passed to pullback.\n");
+        return;
+    }
 
-  QUATERNION qrot;
-  QUATERNION * qrot_p = &qrot;
-  
-  // --- Matrices ---
-  REAL StQ_Matrix[4][3]; 
-  REAL QMatrix[4][4];
-  REAL QtS_Matrix[3][4];
-  
-  REAL Temp_Matrix[3][4]; 
-  REAL Result_Matrix[3][3]; 
+    QUATERNION qrot;
+    QUATERNION * qrot_p = &qrot;
+    
+    // --- Matrices ---
+    REAL StQ_Matrix[4][3]; 
+    REAL QMatrix[4][4];
+    REAL QtS_Matrix[3][4];
+    
+    REAL Temp_Matrix[3][4]; 
+    REAL Result_Matrix[3][3]; 
 
-  QUATERNION y;
-  QUATERNION * y_p = &y;
+    QUATERNION y;
+    QUATERNION * y_p = &y;
 
-  WtQ(wrap, qrot_p);
-  StQ(x, y_p);
-  MQ(qrot_p, y_p, y_p); 
+    WtQ(wrap, qrot_p);
+    StQ(x, y_p);
+    MQ(qrot_p, y_p, y_p); 
 
-  StQ_Jacobian(x, StQ_Matrix);      
-  Q_to_matrix4x4(qrot_p, QMatrix);  
-  QtS_Jacobian(y_p, QtS_Matrix);    
+    StQ_Jacobian(x, StQ_Matrix);      
+    Q_to_matrix4x4(qrot_p, QMatrix);  
+    QtS_Jacobian(y_p, QtS_Matrix);    
 
-    // --- DEBUG BLOCK START ---
-fprintf(stderr, "DEBUG: wrap=%d\n", (int)wrap);
+        // --- DEBUG BLOCK START ---
+    /*
+    fprintf(stderr, "DEBUG: wrap=%d\n", (int)wrap);
 
-// Check 1: Did WtQ give us a valid rotation?
-fprintf(stderr, "DEBUG: QMatrix[0][0]=%f (Should be approx 1.0 or -1.0 if Identity)\n", QMatrix[0][0]);
+    // Check 1: Did WtQ give us a valid rotation?
+    fprintf(stderr, "DEBUG: QMatrix[0][0]=%f (Should be approx 1.0 or -1.0 if Identity)\n", QMatrix[0][0]);
 
-// Check 2: Is the StQ Jacobian vanishing? (Happens if x is very large)
-fprintf(stderr, "DEBUG: StQ_Matrix[0][0]=%f\n", StQ_Matrix[0][0]);
+    // Check 2: Is the StQ Jacobian vanishing? (Happens if x is very large)
+    fprintf(stderr, "DEBUG: StQ_Matrix[0][0]=%f\n", StQ_Matrix[0][0]);
 
-// Check 3: Is the Final Result zero?
-fprintf(stderr, "DEBUG: Result_Matrix[0][0]=%f\n", Result_Matrix[0][0]);
+    // Check 3: Is the Final Result zero?
+    fprintf(stderr, "DEBUG: Result_Matrix[0][0]=%f\n", Result_Matrix[0][0]);
 
-// Check 4: Is the INPUT form zero? (If so, output is always zero)
-fprintf(stderr, "DEBUG: yform=[%f, %f, %f]\n", yform[0], yform[1], yform[2]);
-// --- DEBUG BLOCK END ---
+    // Check 4: Is the INPUT form zero? (If so, output is always zero)
+    fprintf(stderr, "DEBUG: yform=[%f, %f, %f]\n", yform[0], yform[1], yform[2]);
+    */
+    // --- DEBUG BLOCK END ---
 
-  matrix_multiply(3, 4, 4, QtS_Matrix, QMatrix, Temp_Matrix);
-  matrix_multiply(3, 4, 3, Temp_Matrix, StQ_Matrix, Result_Matrix);
-  
-  for(int i=0; i<3; i++){
-      yform[i] = 0.0;
-      for(int j=0; j<3; j++){
-          yform[i] += Result_Matrix[j][i] * xform[j];
-      }
-  }
+    matrix_multiply(3, 4, 4, QtS_Matrix, QMatrix, Temp_Matrix);
+    matrix_multiply(3, 4, 3, Temp_Matrix, StQ_Matrix, Result_Matrix);
+    
+    for(int i=0; i<3; i++){
+        xform[i] = 0.0;
+        for(int j=0; j<3; j++){
+            xform[i] += Result_Matrix[j][i] * yform[j];
+        }
+    }
 }
 
 WRAPTYPE quaternionic_space_compose(
